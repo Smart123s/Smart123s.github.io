@@ -34,21 +34,8 @@
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-
-    document.querySelectorAll('.role-rotator').forEach(function(rotator) {
-      var activeWord = rotator.querySelector('.role-rotator-word.is-active');
-      if (activeWord) {
-        var activeText = (activeWord.innerText || activeWord.textContent || '').trim();
-        if (activeText) {
-          rotator.setAttribute('aria-label', activeText);
-        }
-      }
-    });
-
-    updateRotatorWidth(true);
   }
 
-  var currentRoleIndex = 0;
   var isSwapping = false;
   var hasInteracted = false;
   var wiggleFallbackTimer = null;
@@ -117,76 +104,7 @@
     });
   }
 
-  function updateRotatorWidth(immediate) {
-    document.querySelectorAll('.role-rotator').forEach(function(rotator) {
-      var words = rotator.querySelectorAll('.role-rotator-word');
-      var activeWord = words[currentRoleIndex] || words[0];
-      if (activeWord) {
-        var width = Math.ceil(activeWord.offsetWidth) + 1;
-        if (width > 1) {
-          if (immediate) {
-            var prevTransition = rotator.style.transition;
-            rotator.style.transition = 'none';
-            rotator.style.width = width + 'px';
-            rotator.offsetHeight;
-            rotator.style.transition = prevTransition;
-          } else {
-            rotator.style.width = width + 'px';
-          }
-        }
-      }
-    });
-  }
-
-  function setRoleIndex(nextIndex, animate) {
-    document.querySelectorAll('.role-rotator').forEach(function(rotator) {
-      var words = rotator.querySelectorAll('.role-rotator-word');
-      if (words.length < 2) return;
-
-      var oldWord = words[currentRoleIndex];
-      var newWord = words[nextIndex];
-
-      if (!animate) {
-        words.forEach(function(w, idx) {
-          var isActive = idx === nextIndex;
-          w.classList.toggle('is-active', isActive);
-          w.classList.remove('is-prev');
-          w.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-          if (isActive) {
-            var activeText = (w.innerText || w.textContent || '').trim();
-            if (activeText) {
-              rotator.setAttribute('aria-label', activeText);
-            }
-          }
-        });
-        return;
-      }
-
-      if (oldWord) {
-        oldWord.classList.remove('is-active');
-        oldWord.classList.add('is-prev');
-        oldWord.setAttribute('aria-hidden', 'true');
-        setTimeout(function() {
-          oldWord.classList.remove('is-prev');
-        }, 650);
-      }
-
-      if (newWord) {
-        newWord.classList.remove('is-prev');
-        newWord.classList.add('is-active');
-        newWord.setAttribute('aria-hidden', 'false');
-        var newText = (newWord.innerText || newWord.textContent || '').trim();
-        if (newText) {
-          rotator.setAttribute('aria-label', newText);
-        }
-      }
-    });
-
-    currentRoleIndex = nextIndex;
-    updateRotatorWidth(false);
-  }
-
-  function swapAvatarAndRole() {
+  function swapAvatar() {
     if (isSwapping) return;
     isSwapping = true;
 
@@ -198,7 +116,6 @@
 
     var currentActive = avatarBtn.getAttribute('data-active') || 'real';
     var nextActive = currentActive === 'real' ? 'mc' : 'real';
-    var nextRoleIndex = nextActive === 'real' ? 0 : 1;
 
     avatarBtn.classList.add('is-animating');
     var handle = avatarBtn.querySelector('.avatar-handle');
@@ -210,15 +127,10 @@
       avatarBtn.setAttribute('data-active', nextActive);
     }, 150);
 
-    // Start text roll animation right after the image animation settles
     setTimeout(function() {
       avatarBtn.classList.remove('is-animating');
-      setRoleIndex(nextRoleIndex, true);
-    }, 400);
-
-    setTimeout(function() {
       isSwapping = false;
-    }, 850);
+    }, 400);
   }
 
   function init() {
@@ -234,27 +146,9 @@
       avatarBtn.addEventListener('click', function(e) {
         e.preventDefault();
         stopHandleWiggle();
-        swapAvatarAndRole();
+        swapAvatar();
       });
     }
-
-    document.querySelectorAll('.role-rotator').forEach(function(rotator) {
-      if (canHover) {
-        rotator.addEventListener('mouseenter', stopHandleWiggle);
-      }
-      rotator.addEventListener('click', function(e) {
-        e.preventDefault();
-        stopHandleWiggle();
-        swapAvatarAndRole();
-      });
-      rotator.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          stopHandleWiggle();
-          swapAvatarAndRole();
-        }
-      });
-    });
 
     // Subtle handle wiggle hint at load (repeats 6 times) if hero avatar exists
     if (document.querySelector('.avatar-handle')) {
@@ -264,16 +158,6 @@
     // Scroll arrow bouncing starts after 3s if scroll arrow exists
     if (document.querySelector('.scroll-arrow')) {
       setTimeout(startScrollBounce, 3000);
-    }
-
-    window.addEventListener('resize', function() {
-      updateRotatorWidth(true);
-    });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function() {
-        updateRotatorWidth(true);
-      });
     }
 
     document.querySelectorAll('.lang-btn').forEach(function(btn) {

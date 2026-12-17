@@ -489,104 +489,15 @@ body {
     vertical-align: -0.14em;
 }
 
-/* Role Rotator */
-.role-rotator {
-    display: inline-grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr;
-    vertical-align: baseline;
-    overflow: hidden;
-    perspective: 300px;
-    transform-style: preserve-3d;
-    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    font-weight: 600;
-    color: var(--heading-color);
-    min-width: 0;
-    cursor: pointer;
-    -webkit-user-select: none;
-    user-select: none;
-    border-radius: 4px;
-}
-
-.role-rotator:focus-visible {
-    outline: 2px solid var(--link-color);
-    outline-offset: 2px;
-}
-
-.role-rotator-word {
-    grid-area: 1 / 1;
-    justify-self: start;
-    width: max-content;
-    white-space: nowrap;
-    min-width: 0;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(100%) rotateX(-65deg);
-    transform-origin: 50% 100%;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.5s ease,
-                visibility 0.5s;
-    filter: blur(2px);
-    will-change: transform, opacity;
-}
-
-.role-rotator-word.is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) rotateX(0deg);
-    filter: blur(0px);
-}
-
-.role-rotator-word.is-prev {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-100%) rotateX(65deg);
-    transform-origin: 50% 0%;
-    filter: blur(2px);
-}
-
-.role-rotator-word:not(.is-active):not(.is-prev) {
-    transition: none;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(100%) rotateX(-65deg);
-}
-
-/* Fallback when JS is not enabled */
-.no-js .role-rotator {
-    display: inline;
-    width: auto;
-    cursor: default;
-}
-
-.no-js .role-rotator .role-rotator-word,
-.no-js .role-rotator-word {
-    display: inline;
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    filter: none;
-    transition: none;
-}
-
-.no-js .role-rotator-word:not(.is-active)::before {
-    content: " / ";
-}
-
-/* Work Subtitle Responsive Wrapping */
+/* Work Subtitle Two-Line Layout */
 .work-line-1,
 .work-org {
     white-space: nowrap;
 }
 
-@media (max-width: 460px) {
-    .profile .work .work-org {
-        display: block;
-        width: 100%;
-        margin-top: 2px;
-    }
+.profile .work .work-org {
+    display: block;
+    margin-top: 2px;
 }
 
 
@@ -717,21 +628,11 @@ body {
     .profile .avatar-main-frame,
     .profile .avatar-img,
     .profile .avatar-handle,
-    .profile .handle-img,
-    .role-rotator,
-    .role-rotator-word {
+    .profile .handle-img {
         transition: none !important;
         animation: none !important;
         transform: none !important;
         filter: none !important;
-    }
-
-    .role-rotator {
-        width: auto !important;
-    }
-
-    .js .role-rotator-word:not(.is-active) {
-        display: none !important;
     }
 
     .scroll-arrow,
