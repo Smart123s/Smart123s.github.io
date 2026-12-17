@@ -875,6 +875,13 @@ body {
     line-height: 1.5;
 }
 
+.about-text {
+    font-size: 16px;
+    color: var(--text-color);
+    margin: 12px 0 0 0;
+    line-height: 1.65;
+}
+
 .entry-list {
     display: flex;
     flex-direction: column;
