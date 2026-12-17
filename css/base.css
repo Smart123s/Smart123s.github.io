@@ -1207,8 +1207,8 @@ body {
     height: 14px;
     flex-shrink: 0;
     background-color: currentColor;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7.5m0 0L5 7m3 3l3-3M3 12.5h10'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7.5m0 0L5 7m3 3l3-3M3 12.5h10'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("../svg/download-solid.svg");
+    mask-image: url("../svg/download-solid.svg");
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
@@ -1340,8 +1340,8 @@ body {
     height: 14px;
     flex-shrink: 0;
     background: var(--ai-badge-icon-bg);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M6.5 2.5Q6.5 8 12 8.5Q6.5 9 6.5 14.5Q6.5 9 1 8.5Q6.5 8 6.5 2.5ZM13 1.2Q13 3.5 15.3 3.5Q13 3.5 13 5.8Q13 3.5 10.7 3.5Q13 3.5 13 1.2ZM13.2 10.8Q13.2 12.2 14.6 12.2Q13.2 12.2 13.2 13.6Q13.2 12.2 11.8 12.2Q13.2 12.2 13.2 10.8Z'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M6.5 2.5Q6.5 8 12 8.5Q6.5 9 6.5 14.5Q6.5 9 1 8.5Q6.5 8 6.5 2.5ZM13 1.2Q13 3.5 15.3 3.5Q13 3.5 13 5.8Q13 3.5 10.7 3.5Q13 3.5 13 1.2ZM13.2 10.8Q13.2 12.2 14.6 12.2Q13.2 12.2 13.2 13.6Q13.2 12.2 11.8 12.2Q13.2 12.2 13.2 10.8Z'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("../svg/sparkles.svg");
+    mask-image: url("../svg/sparkles.svg");
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
