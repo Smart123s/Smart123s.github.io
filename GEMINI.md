@@ -5,6 +5,12 @@ Keep the design minimalist.
 This is a static site that will be hosted on Github Pages.
 When adding images or icons, always add their attributions to the attributions pages (en/attributions.html and hu/attributions.html).
 When adding text, add both the English and Hungarian version across corresponding pages.
+Hungarian translation style:
+- Write natural, idiomatic Hungarian instead of literal English calques or AI-sounding prose.
+- Keep sentences concise; split long, multi-clause English sentences into shorter Hungarian sentences.
+- Prefer active verb structures over heavy `-ás/-és` nominalizations, and avoid stiff filler phrases (e.g., "Technikai jellegű…", "…megvalósításához", "…követően").
+- Always keep an explicit subject for 3rd-person verbs across sentences (e.g., "A módszer…", "A keretrendszer…"); use 1st-person singular (E/1) for personal article/project writeups when appropriate, and 1st-person plural (T/1) or explicit subjects for co-authored research.
+- Use standard Hungarian technical/ML terms (e.g., "látens", "doménfüggetlen", "többkritériumos", "RAG") and proper Hungarian punctuation (`&ndash;` for parenthetical dashes, proper compound hyphenation).
 Multilingual URL structure:
 - Root (/) is the English main page (index.html).
 - /hu/ is the Hungarian main page (hu/index.html).
