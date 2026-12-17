@@ -912,6 +912,10 @@ body {
     margin-bottom: 8px;
 }
 
+#projects .entry-header + .entry-submeta {
+    margin-top: -8px;
+}
+
 .entry-title-group {
     display: flex;
     align-items: center;
