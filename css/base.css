@@ -1230,6 +1230,20 @@ body {
     color: var(--text-muted);
 }
 
+/* Open Source Contribution label */
+.contribution-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin: 8px 0 4px 0;
+}
+
+.contribution-label + .entry-bullets {
+    margin-top: 4px;
+}
+
 /* Skills */
 .skills-grid {
     display: flex;
