@@ -17,3 +17,4 @@ When updating personal info, experience, education, projects, publications, skil
 When modifying page metadata, titles, descriptions, or preview images, always keep Open Graph (og:*) and Twitter Card (twitter:*) tags updated across all pages (index.html, hu/index.html, en/attributions.html, hu/attributions.html).
 When adding new pages, add them to sitemap.xml with xhtml:link hreflang tags, and ensure canonical links (<link rel="canonical">) and hreflang links (<link rel="alternate" hreflang="...">) are present on each page.
 When adding images, specify explicit width and height attributes, and use loading="lazy" for below-the-fold images to maintain high performance and prevent layout shift (CLS).
+When updating GitHub, Docker, or Chocolatey statistics (e.g., stars, forks, pulls, package counts, downloads), always update the corresponding .stats-updated date (<time datetime="..."> and display text) in both index.html and hu/index.html.

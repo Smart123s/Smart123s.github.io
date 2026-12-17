@@ -1105,6 +1105,15 @@ body {
     margin-top: 12px;
 }
 
+.stats-updated {
+    margin: 8px 0 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-muted);
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+}
+
 .badge-link {
     display: inline-flex;
     align-items: center;
