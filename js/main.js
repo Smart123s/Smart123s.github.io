@@ -333,13 +333,18 @@
 
     function scrollActiveChipIntoView(activeChip) {
       if (!navInner) return;
-      var chipLeft = activeChip.offsetLeft;
-      var chipWidth = activeChip.offsetWidth;
+      if (navInner.scrollWidth <= navInner.clientWidth + 1) return;
+
+      var navRect = navInner.getBoundingClientRect();
+      var chipRect = activeChip.getBoundingClientRect();
+      var chipLeft = (chipRect.left - navRect.left) + navInner.scrollLeft;
+      var chipWidth = chipRect.width;
       var scrollLeft = navInner.scrollLeft;
       var clientWidth = navInner.clientWidth;
 
       if (chipLeft < (scrollLeft + 30) || (chipLeft + chipWidth) > (scrollLeft + clientWidth - 30)) {
-        var targetScroll = chipLeft - (clientWidth / 2) + (chipWidth / 2);
+        var maxScroll = navInner.scrollWidth - clientWidth;
+        var targetScroll = Math.max(0, Math.min(maxScroll, chipLeft - (clientWidth / 2) + (chipWidth / 2)));
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         navInner.scrollTo({ left: targetScroll, behavior: prefersReduced ? 'auto' : 'smooth' });
       }
@@ -352,6 +357,10 @@
 
       if (scrollY < heroBottom) {
         navLinks.forEach(function(l) { l.classList.remove('is-active'); });
+        if (navInner && navInner.scrollLeft > 0) {
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          navInner.scrollTo({ left: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
         return;
       }
 

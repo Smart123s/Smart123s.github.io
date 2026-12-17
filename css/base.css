@@ -761,7 +761,9 @@ body {
 }
 
 .sticky-nav-inner {
-    max-width: 980px;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
     margin: 0 auto;
     padding: 7px 20px;
     display: flex;
@@ -817,6 +819,77 @@ body {
     padding: 5px 9px;
     font-size: 14px;
     font-weight: 600;
+}
+
+.nav-chip-top-label {
+    display: none;
+}
+
+@media (min-width: 1360px) and (min-height: 540px) {
+    .sticky-nav {
+        top: 0;
+        height: 0;
+        overflow: visible;
+        background-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-bottom: none;
+        box-shadow: none;
+        pointer-events: none;
+    }
+
+    .sticky-nav-inner {
+        position: absolute;
+        top: 56px;
+        left: 24px;
+        width: 164px;
+        max-width: none;
+        max-height: calc(100vh - 80px);
+        margin: 0;
+        padding: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        white-space: normal;
+        box-shadow: inset 1px 0 0 var(--border-color);
+        pointer-events: auto;
+    }
+
+    .nav-chip {
+        justify-content: flex-start;
+        padding: 5px 10px 5px 14px;
+        font-size: 13px;
+        line-height: 1.35;
+        border-radius: 0 6px 6px 0;
+        border: none;
+        border-left: 2px solid transparent;
+    }
+
+    .nav-chip:hover {
+        border-left-color: var(--text-muted);
+    }
+
+    .nav-chip.is-active {
+        border-left-color: var(--link-color);
+    }
+
+    .nav-chip-top {
+        gap: 6px;
+        padding: 5px 10px 5px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .nav-chip-top-label {
+        display: inline;
+    }
+
+    .section {
+        scroll-margin-top: 56px;
+    }
 }
 
 @media (max-width: 600px) {
