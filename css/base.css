@@ -36,6 +36,13 @@
     --ai-badge-inset: inset 0 1px 0 rgba(255, 255, 255, 0.7);
     --ai-badge-sheen: rgba(255, 255, 255, 0.55);
     --ai-badge-icon-bg: linear-gradient(135deg, #7c3aed, #2563eb);
+    --badge-star-color: #713f12;
+    --badge-star-hover-color: #422006;
+    --badge-star-bg: rgba(250, 204, 21, 0.2);
+    --badge-star-hover-bg: rgba(250, 204, 21, 0.32);
+    --badge-star-border: rgba(161, 98, 7, 0.4);
+    --badge-star-hover-border: #854d0e;
+    --star-color: #a16207;
 
     --font-display: "Concert One", serif;
     --font-content: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -80,6 +87,13 @@
         --ai-badge-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         --ai-badge-sheen: rgba(255, 255, 255, 0.18);
         --ai-badge-icon-bg: linear-gradient(135deg, #c084fc, #60a5fa);
+        --badge-star-color: #facc15;
+        --badge-star-hover-color: #fde047;
+        --badge-star-bg: rgba(250, 204, 21, 0.12);
+        --badge-star-hover-bg: rgba(250, 204, 21, 0.2);
+        --badge-star-border: rgba(250, 204, 21, 0.28);
+        --badge-star-hover-border: #facc15;
+        --star-color: #facc15;
     }
 
     .graduation-cap,
@@ -1216,6 +1230,18 @@ body {
     border-color: var(--text-muted);
 }
 
+.badge-link-star {
+    color: var(--badge-star-color);
+    background-color: var(--badge-star-bg);
+    border-color: var(--badge-star-border);
+}
+
+.badge-link-star:hover {
+    color: var(--badge-star-hover-color);
+    background-color: var(--badge-star-hover-bg);
+    border-color: var(--badge-star-hover-border);
+}
+
 .badge-stat-icon {
     display: inline-block;
     height: 14px;
@@ -1246,6 +1272,7 @@ body {
 
 .icon-star {
     width: 16px;
+    background-color: var(--star-color);
     -webkit-mask-image: url("../svg/star-solid.svg");
     mask-image: url("../svg/star-solid.svg");
 }
